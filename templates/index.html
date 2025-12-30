@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block title %}Engineering Interview Question Analyzer{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm p-4">
+    <h2 class="mb-2">Engineering Interview Question Analyzer</h2>
+
+    <p class="subtitle">
+        A focused tool for analyzing engineering interview questions using AI-assisted meta-analysis.
+        <br><br>
+        Note that it may take a few minutes to generate the best output possible. If question is irrelevant, the output will simply be given as 'N/A'
+    </p>
+
+    <form method="POST" action="/analyze" class="mt-4">
+        <div class="mb-3">
+            <label class="muted-label">Your Question</label>
+            <textarea
+                class="form-control"
+                name="question"
+                rows="6"
+                placeholder="Paste an engineering interview question here..."
+                required
+            ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-dark">
+            Analyze Question
+        </button>
+
+        <a href="/history" class="btn btn-link ms-2">
+            View History
+        </a>
+    </form>
+</div>
+
+<div class="card shadow-sm p-4 mb-4">
+    <div class="muted-label">Example Question 1</div>
+    <p class="result-text">A building has 10 floors above the basement. If 12 people get into an elevator at the basement, and each chooses a floor at random to get out, independently of the others, at how many floors do you expect the elevator to make a stop to let out one or more of these 12 people?</p>
+</div>
+
+<div class="card shadow-sm p-4 mb-3">
+    <div class="muted-label">Example Question 2</div>
+    <p class="result-text">You place three dots along the edges of an octagon at random. What is the probability that all three dots lie on distinct edges of the octagon?</p>
+</div>
+
+<div class="card shadow-sm p-4 mb-3">
+    <div class="muted-label">Example Question 3</div>
+    <p class="result-text">What are pointers? What are the benefits of using them?</p>
+</div>
+{% endblock %}

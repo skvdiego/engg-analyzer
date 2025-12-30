@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block title %}Analysis Result{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm p-4 mb-4">
+    <div class="muted-label">Engineering Question</div>
+    <p class="result-title">{{ question["question"] }}</p>
+</div>
+
+<div class="card shadow-sm p-4 mb-3">
+    <div class="muted-label">Difficulty</div>
+    <p class="result-difficulty">{{ question["difficulty"] }}</p>
+</div>
+
+<div class="card shadow-sm p-4 mb-3">
+    <div class="muted-label">Concepts Tested</div>
+    <p class="result-text">{{ question["concepts"] }}</p>
+</div>
+
+<div class="card shadow-sm p-4 mb-3">
+    <div class="muted-label">Prerequisites</div>
+    <p class="result-text">{{ question["prerequisites"] }}</p>
+</div>
+
+<div class="card shadow-sm p-4 mb-4">
+    <div class="muted-label">Explanation for this Question</div>
+    <p class="result-text">{{ question["explanation"] }}</p>
+</div>
+
+<a href="/" class="btn btn-dark">Analyze Another</a>
+<a href="/history" class="btn btn-link ms-2">View History</a>
+{% endblock %}

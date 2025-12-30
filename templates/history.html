@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+{% block title %}History{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-white">History</h2>
+
+<p class="subtitle">
+    You'll find the previous questions you've asked here, if any.
+</p>
+
+{% if questions|length == 0 %}
+    <!-- Empty state -->
+    <div class="text-center mt-5">
+        <p class="fs-4 text-muted">
+            No history yet.
+        </p>
+        <p class="text-muted mb-4">
+            Ask a question to get started.
+        </p>
+        <a href="/" class="btn btn-dark">
+            Ask a Question
+        </a>
+    </div>
+
+{% else %}
+    <!-- History list -->
+    <div class="card history-card p-3 mb-4">
+        {% for q in questions %}
+            <div class="d-flex justify-content-between align-items-center history-item py-2 border-bottom">
+                <a href="/result/{{ q['id'] }}">
+                    {{ q['question'][:80] }}{% if q['question']|length > 80 %}...{% endif %}
+                </a>
+
+                <div class="d-flex align-items-center gap-3">
+                    <span class="history-difficulty">{{ q['difficulty'] }}</span>
+
+                    <form method="POST" action="/delete/{{ q['id'] }}" style="margin:0;">
+                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <form method="POST" action="/clear">
+        <button class="btn btn-danger"
+                onclick="return confirm('Are you sure you want to delete all history?')">
+            Clear All History
+        </button>
+    </form>
+{% endif %}
+
+<br>
+<a href="/" class="mt-3 d-inline-block">Back</a>
+{% endblock %}
